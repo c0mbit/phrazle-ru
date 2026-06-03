@@ -263,13 +263,21 @@ async function validatePhrase(guess) {
     }
     if (toCheck.length === 0) return { isValid: true };
     try {
-        const res = await fetch(`https://speller.yandex.net/services/spellservice.json/checkText?text=${encodeURIComponent(toCheck.join(' '))}`);
+        // ТЕПЕРЬ СТУЧИМСЯ НА НАШ СОБСТВЕННЫЙ СЕРВЕР
+        const res = await fetch(`/api/spellcheck?text=${encodeURIComponent(toCheck.join(' '))}`);
+        if (!res.ok) throw new Error();
         const data = await res.json();
         if (data.length === 0) return { isValid: true };
-        const badWords = [...new Set(data.map(item => item.word.toUpperCase()))];
-        return { isValid: false, badWords: badWords };
+        
+        const badWords = data
+            .filter(item => item.code === 1)
+            .map(item => item.word.toUpperCase());
+        
+        if (badWords.length === 0) return { isValid: true };
+        
+        return { isValid: false, badWords: [...new Set(badWords)] };
     } catch (e) {
-        return { isValid: true };
+        return { isValid: false, error: true };
     }
 }
 

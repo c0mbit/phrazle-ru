@@ -185,6 +185,23 @@ app.post('/api/score', authenticateToken, async (req, res) => {
     }
 });
 
+// ПРОКСИ ДЛЯ ПРОВЕРКИ СЛОВ (ОБХОД ADBLOCK)
+app.get('/api/spellcheck', async (req, res) => {
+    try {
+        const text = req.query.text;
+        if (!text) return res.json([]);
+        
+        // Сервер сам делает запрос в Яндекс (AdBlock здесь бессилен)
+        const response = await fetch(`https://speller.yandex.net/services/spellservice.json/checkText?text=${encodeURIComponent(text)}`);
+        const data = await response.json();
+        
+        res.json(data);
+    } catch (err) {
+        console.error('Ошибка проверки слов:', err);
+        res.status(500).json({ error: 'Ошибка сервера' });
+    }
+});
+
 app.get('/api/leaderboard', async (req, res) => {
     try {
         const result = await pool.query(`
