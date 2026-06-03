@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Фразослов - Угадай фразу</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050b14">
+    <!-- Google tag (gtag.js) - ЗАМЕНИТЕ G-XXXXXXXXXX НА ВАШ ИДЕНТИФИКАТОР -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <link rel="icon" href="F.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <button id="btn-info" class="icon-btn" title="Как играть">?</button>
+            <a href="leaderboard.html" class="icon-btn" title="Рекорды">🏆</a>
+        </div>
+        <a href="index.html"><h1>ФРАЗОСЛОВ</h1></a>
+        <div class="header-right">
+            <button id="btn-hint" class="icon-btn" title="Подсказка">💡 <span id="hint-count">3</span></button>
+            <a href="profile.html" class="icon-btn" id="nav-profile">👤 Вход</a>
+        </div>
+    </header>
+
+    <!-- Переключатель режимов игры -->
+    <div class="mode-tabs">
+        <button id="tab-daily" class="mode-btn active">Фраза дня</button>
+        <button id="tab-practice" class="mode-btn">Тренировка</button>
+    </div>
+
+    <div id="modal-info" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-info">&times;</span>
+            <h2>Как играть</h2>
+            <p>Угадайте загаданную фразу. После каждой попытки цвет плиток будет меняться.</p>
+            <div class="example">
+                <div class="word-row">
+                    <div class="tile">Б</div><div class="tile purple">Е</div><div class="tile">З</div>
+                </div>
+                <p>Буква <strong>Е</strong> есть во фразе, но в другом слове.</p>
+                <div class="word-row">
+                    <div class="tile">Т</div><div class="tile green">Р</div><div class="tile yellow">У</div><div class="tile">Д</div><div class="tile">А</div>
+                </div>
+                <p>Буква <strong>Р</strong> на своем месте. Буква <strong>У</strong> есть в этом слове, но не на своем месте.</p>
+            </div>
+            <h3>Режимы игры</h3>
+            <ul>
+                <li><strong>Фраза дня:</strong> Одна общая фраза для всех игроков в мире. Обновляется раз в сутки!</li>
+                <li><strong>Тренировка:</strong> Бесконечный режим для оттачивания навыков.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modal-stats" class="modal">
+        <div class="modal-content stats-content">
+            <h2 id="stats-title">ПОБЕДА!</h2>
+            <p id="stats-phrase" class="highlight-phrase"></p>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-attempts">0</div>
+                    <div class="stat-label">Попыток</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-hints">0</div>
+                    <div class="stat-label">Подсказок</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-time">00:00.000</div>
+                    <div class="stat-label">Время</div>
+                </div>
+            </div>
+
+            <div class="action-buttons-group">
+                <button id="btn-share" class="action-btn share-btn">Поделиться 🔗</button>
+                <button id="btn-restart" class="action-btn">ИГРАТЬ СНОВА</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div id="hint-display" class="hidden"></div>
+        <div id="game-board"></div>
+    </main>
+
+    <div id="keyboard"></div>
+    <div id="message-container" class="hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

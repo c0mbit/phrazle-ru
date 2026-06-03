@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Рекорды - Фразослов</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050b14">
+    <link rel="icon" href="F.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <div class="header-left"><a href="index.html" class="icon-btn">🏠</a></div>
+        <h1>РЕКОРДЫ</h1>
+        <div class="header-right"></div>
+    </header>
+    <main>
+        <div class="leaderboard-container">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Место</th>
+                        <th>Игрок</th>
+                        <th>Фраза</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody id="lb-body">
+                    <tr><td colspan="4" style="text-align: center;">Загрузка...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script src="leaderboard.js"></script>
+</body>
+</html>

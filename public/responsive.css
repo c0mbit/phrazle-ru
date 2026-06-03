@@ -1,0 +1,26 @@
+@media screen and (max-width: 768px) {
+    header { padding: 10px 15px; }
+    h1 { font-size: 1.2rem; letter-spacing: 1px; }
+    .icon-btn { font-size: 1rem; padding: 6px 10px; }
+    
+    .mode-tabs { margin: 10px auto 0 auto; padding: 4px; max-width: 320px; }
+    .mode-btn { padding: 8px 10px; font-size: 0.85rem; }
+
+    .tile { width: 32px; height: 32px; font-size: 1.1rem; border-width: 1px; border-radius: 5px; }
+    .word-group { gap: 3px; }
+    .attempt-row { gap: 10px; }
+    
+    #keyboard { padding: 10px 5px 15px 5px; gap: 6px; }
+    .keyboard-row { gap: 4px; }
+    .key { padding: 14px 6px; min-width: 26px; font-size: 0.9rem; border-radius: 4px; }
+    .key.large { min-width: 42px; font-size: 0.75rem; padding: 14px 2px; }
+    
+    #hint-display { font-size: 0.9rem; padding: 10px 15px; }
+    .auth-container, .profile-container, .leaderboard-container { padding: 20px 15px; }
+}
+
+@media screen and (max-width: 380px) {
+    .tile { width: 28px; height: 28px; font-size: 1rem; }
+    .key { padding: 12px 4px; min-width: 22px; font-size: 0.8rem; }
+    .key.large { min-width: 38px; }
+}

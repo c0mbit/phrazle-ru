@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Вход - Фразослов</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050b14">
+    <link rel="icon" href="F.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <div class="header-left"><a href="index.html" class="icon-btn">🏠</a></div>
+        <h1>ВХОД</h1>
+        <div class="header-right"></div>
+    </header>
+    <main>
+        <div class="auth-container">
+            <h2 id="auth-title" style="margin-bottom: 20px; color: var(--primary);">Авторизация</h2>
+            <form id="auth-form">
+                <div class="form-group" id="group-username" style="display:none;">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="reg-username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="auth-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="auth-password" required>
+                </div>
+                <button type="submit" class="action-btn" id="auth-submit">Войти</button>
+            </form>
+            <p style="margin-top: 15px; cursor: pointer; color: #cbd5e1; text-align: center;" id="toggle-auth">Нет аккаунта? Зарегистрироваться</p>
+        </div>
+    </main>
+    <div id="message-container" class="hidden"></div>
+    <script src="auth.js"></script>
+</body>
+</html>

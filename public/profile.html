@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Профиль - Фразослов</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050b14">
+    <link rel="icon" href="F.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <div class="header-left"><a href="index.html" class="icon-btn">🏠</a></div>
+        <h1>ПРОФИЛЬ</h1>
+        <div class="header-right"><button id="btn-logout" class="icon-btn" title="Выйти">🚪</button></div>
+    </header>
+    <main>
+        <div class="profile-container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img id="prof-avatar" src="F.png" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--primary); object-fit: cover; box-shadow: 0 0 15px rgba(59,130,246,0.5);">
+                <h2 id="prof-name" style="margin-top: 15px; color: var(--green); text-shadow: 0 2px 4px rgba(16,185,129,0.3);"></h2>
+                <p id="prof-email" style="color: #cbd5e1; font-size: 0.95rem; margin-top: 5px;"></p>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 20px;">
+                <div class="stat-box">
+                    <div class="stat-value" id="prof-streak" style="color: #ef4444;">0</div>
+                    <div class="stat-label">🔥 Стрик</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="prof-max-streak" style="color: var(--yellow);">0</div>
+                    <div class="stat-label">👑 Макс</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <h3 style="color: white; margin-bottom: 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">🏅 Достижения</h3>
+                <div id="prof-achievements" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 25px 0;">
+            <form id="profile-form">
+                <div class="form-group">
+                    <label>URL новой аватарки</label>
+                    <input type="text" id="new-avatar" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Новый пароль</label>
+                    <input type="password" id="new-password">
+                </div>
+                <button type="submit" class="action-btn">Сохранить</button>
+            </form>
+        </div>
+    </main>
+    <div id="message-container" class="hidden"></div>
+    <script src="profile.js"></script>
+</body>
+</html>
