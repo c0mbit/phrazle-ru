@@ -34,6 +34,10 @@ body {
     flex-direction: column;
     height: 100vh;
     overflow-x: hidden;
+    min-height: 100vh;         /* Для старых браузеров */
+    min-height: 100dvh;        /* Динамическая высота для современных смартфонов */
+    display: flex;
+    flex-direction: column;
 }
 
 header {
