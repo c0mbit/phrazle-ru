@@ -82,7 +82,7 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
                 showMessage('Профиль обновлен!');
                 loadProfile();
                 document.getElementById('new-password').value = '';
-                fileInput.value = '';
+                if (fileInput) fileInput.value = '';
             } else {
                 showMessage('Ошибка при обновлении');
             }
@@ -93,8 +93,8 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
 
     // Если пользователь выбрал файл
     if (file) {
-        if (file.size > 5 * 1024 * 1024) {
-            return showMessage('Файл слишком большой (макс 5MB)');
+        if (file.size > 50 * 1024 * 1024) {
+            return showMessage('Файл слишком большой (макс 50MB)');
         }
         
         const reader = new FileReader();
