@@ -80,10 +80,10 @@ function checkAuthUI() {
     const token = localStorage.getItem('token');
     const navProfile = document.getElementById('nav-profile');
     if (token) {
-        navProfile.href = '/profile'; // <-- Убрали .html
+        navProfile.href = '/profile';
         navProfile.innerHTML = '👤 Профиль';
     } else {
-        navProfile.href = '/auth'; // <-- Убрали .html
+        navProfile.href = '/auth';
         navProfile.innerHTML = '👤 Вход';
     }
 }
@@ -136,9 +136,16 @@ function initGame() {
         selectedPhraseObj = dictionary[dailyDayIndex % dictionary.length];
         const playedToday = localStorage.getItem(`phrazle_daily_${dailyDayIndex}`);
         if (playedToday) {
-            const savedStats = JSON.parse(playedToday);
-            showEndScreen(savedStats.time_ms, savedStats.attempts, savedStats.hints, savedStats.grid);
-            return;
+            // Если уже отгадал сегодня - показываем красивый баннер вместо доски и блокируем игру
+            isGameOver = true;
+            board.innerHTML = `
+                <div style="text-align: center; margin-top: 40px; padding: 25px 15px; background: rgba(30, 41, 59, 0.6); border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                    <h2 style="color: var(--green); margin-bottom: 12px; font-size: 1.5rem;">🎉 ОТГАДАНО!</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 25px; line-height: 1.5;">Вы успешно разгадали фразу дня.<br>Новая фраза появится завтра!</p>
+                    <button onclick="document.getElementById('tab-practice').click()" class="action-btn" style="max-width: 250px; margin: 0 auto;">ТРЕНИРОВКА</button>
+                </div>
+            `;
+            return; // Прерываем создание клавиатуры и полей
         }
     } else {
         selectedPhraseObj = dictionary[Math.floor(Math.random() * dictionary.length)];
@@ -426,7 +433,6 @@ function showEndScreen(time_ms, attemptsCount, hintsCount, emojiGrid) {
         document.getElementById('stat-hints').textContent = hintsCount;
         document.getElementById('stat-time').textContent = `${m}:${s}.${ms}`;
         
-        // НОВАЯ ЛОГИКА: Меняем текст кнопки в зависимости от режима
         if (currentMode === 'daily') {
             document.getElementById('btn-restart').textContent = 'ЗАКРЫТЬ';
         } else {
@@ -437,13 +443,47 @@ function showEndScreen(time_ms, attemptsCount, hintsCount, emojiGrid) {
     }, 500);
 }
 
+// ВОССТАНОВЛЕННАЯ ЛОГИКА КНОПКИ ПОДСКАЗКИ
+btnHint.addEventListener('click', () => {
+    if (isGameOver) {
+        hintDisplay.classList.toggle('hidden');
+        return;
+    }
+    if (hintsUsed >= 3) {
+        hintDisplay.classList.toggle('hidden');
+        return;
+    }
+    
+    hintsUsed++;
+    document.getElementById('hint-count').textContent = 3 - hintsUsed;
+    let hintContent = hintDisplay.innerHTML;
+    
+    if (hintsUsed === 1) {
+        hintContent = `<strong>Смысл:</strong> ${selectedPhraseObj.meaning}`;
+    } else if (hintsUsed === 2) {
+        hintContent += `<br><br><strong>Первые буквы:</strong> ${targetWords.map(w => w[0]).join('...')}...`;
+    } else if (hintsUsed === 3) {
+        let hiddenChars = selectedPhraseObj.text.replace(/ /g, '').split('').filter(c => !revealedLetters.includes(c));
+        if (hiddenChars.length > 0) {
+            const randomChar = hiddenChars[Math.floor(Math.random() * hiddenChars.length)];
+            revealedLetters.push(randomChar);
+            hintContent += `<br><br><strong>Буква-подсказка:</strong> Во фразе точно есть <strong>«${randomChar.toUpperCase()}»</strong>`;
+        }
+    }
+    
+    hintDisplay.innerHTML = hintContent;
+    hintDisplay.classList.remove('hidden');
+    const mainArea = document.querySelector('main');
+    if (mainArea) setTimeout(() => mainArea.scrollTo({ top: mainArea.scrollHeight, behavior: 'smooth' }), 50);
+});
+
 btnShare.addEventListener('click', () => {
     let modeText = currentMode === 'daily' ? `День ${dailyDayIndex}` : `Тренировка`;
     const s = Math.floor((document.getElementById('stat-time').textContent.split(':')[1] || "00").split('.')[0]);
     const m = document.getElementById('stat-time').textContent.split(':')[0] || "00";
     const gridToShare = shareEmojiGrid.slice(-6).join('\n');
     const hintsStar = "💡".repeat(hintsUsed);
-    const shareText = `ФРАЗОСЛОВ (${modeText})\nПопыток: ${document.getElementById('stat-attempts').textContent} | Время: ${m}:${s}\n${hintsUsed > 0 ? `Подсказки: ${hintsStar}\n` : ''}\n${gridToShare}\n\nПопробуй угадать: https://frazoslov-game.onrender.com`;
+    const shareText = `ФРАЗОСЛОВ (${modeText})\nПопыток: ${document.getElementById('stat-attempts').textContent} | Время: ${m}:${s}\n${hintsUsed > 0 ? `Подсказки: ${hintsStar}\n` : ''}\n${gridToShare}\n\nПопробуй угадать: https://phrazle-ru.onrender.com`;
     
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(shareText).then(() => {
@@ -490,13 +530,11 @@ document.getElementById('btn-info').addEventListener('click', function() {
     document.getElementById('modal-info').style.display = 'flex';
 });
 
-const closeStatsBtn = document.getElementById('close-stats');
-if (closeStatsBtn) {
-    closeStatsBtn.addEventListener('click', () => {
-        document.getElementById('modal-stats').style.display = 'none';
-    });
-}
+document.getElementById('close-info').addEventListener('click', () => {
+    document.getElementById('modal-info').style.display = 'none';
+});
 
+// Только кнопка ЗАКРЫТЬ управляет окном победы
 document.getElementById('btn-restart').addEventListener('click', () => {
     if (currentMode === 'daily') {
         document.getElementById('modal-stats').style.display = 'none';
@@ -509,7 +547,7 @@ window.addEventListener('click', (e) => {
     const modalInfo = document.getElementById('modal-info');
     const modalStats = document.getElementById('modal-stats');
     if (e.target === modalInfo) modalInfo.style.display = 'none';
-    if (e.target === modalStats) modalStats.style.display = 'none';
+    if (e.target === modalStats && currentMode !== 'daily') modalStats.style.display = 'none';
 });
 
 if ('serviceWorker' in navigator) {
