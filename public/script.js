@@ -80,10 +80,10 @@ function checkAuthUI() {
     const token = localStorage.getItem('token');
     const navProfile = document.getElementById('nav-profile');
     if (token) {
-        navProfile.href = 'profile.html';
+        navProfile.href = '/profile'; // <-- Убрали .html
         navProfile.innerHTML = '👤 Профиль';
     } else {
-        navProfile.href = 'auth.html';
+        navProfile.href = '/auth'; // <-- Убрали .html
         navProfile.innerHTML = '👤 Вход';
     }
 }

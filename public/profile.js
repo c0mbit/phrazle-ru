@@ -1,7 +1,7 @@
 const token = localStorage.getItem('token');
 
 if (!token) {
-    window.location.href = 'auth.html';
+    window.location.href = '/auth';
 }
 
 function showMessage(msg) {
@@ -19,7 +19,7 @@ async function loadProfile() {
         
         if (res.status === 401 || res.status === 403) {
             localStorage.removeItem('token');
-            return window.location.href = 'auth.html';
+            return window.location.href = '/auth';
         }
         
         const data = await res.json();
