@@ -30,12 +30,12 @@
 body {
     background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
     color: var(--text-color);
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
     overflow-x: hidden;
+    
+    /* Магия для телефонов */
     min-height: 100vh;         /* Для старых браузеров */
     min-height: 100dvh;        /* Динамическая высота для современных смартфонов */
+    
     display: flex;
     flex-direction: column;
 }

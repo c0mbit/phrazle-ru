@@ -1,36 +1,49 @@
 @media screen and (max-width: 768px) {
-    /* Сжимаем отступы и запрещаем перенос текста */
-    header { padding: 10px 4px; }
-    h1 { 
-        font-size: 1.05rem; 
-        letter-spacing: 0; 
-        white-space: nowrap; /* ⬅ Ключевое: запрещаем слову ломаться */
-    }
-    .icon-btn { font-size: 0.85rem; padding: 6px 5px; gap: 3px; }
-    #nav-profile { font-size: 0.8rem; }
-    
+    /* Шапка: сжимаем отступы, запрещаем словам ломаться */
+    header { padding: 10px 5px; gap: 5px; }
+    h1 { font-size: 1rem; letter-spacing: 0; white-space: nowrap; margin: 0 5px; }
+    .icon-btn { font-size: 0.9rem; padding: 6px 8px; gap: 4px; }
+    #nav-profile { font-size: 0.85rem; }
+
+    /* Вкладки режимов */
     .mode-tabs { margin: 10px auto 0 auto; padding: 4px; width: 95%; max-width: 350px; }
     .mode-btn { padding: 8px 5px; font-size: 0.85rem; }
 
-    /* Адаптив игрового поля */
-    .tile { width: 32px; height: 32px; font-size: 1.1rem; border-width: 1px; border-radius: 5px; }
+    /* Игровое поле */
+    .tile { width: 30px; height: 30px; font-size: 1.1rem; border-width: 1px; border-radius: 5px; }
     .word-group { gap: 3px; }
-    .attempt-row { gap: 8px; }
-    
-    #keyboard { padding: 10px 3px 15px 3px; gap: 6px; }
+    .attempt-row { gap: 6px; }
+
+    /* Клавиатура */
+    #keyboard { padding: 10px 3px 15px 3px; gap: 5px; }
     .keyboard-row { gap: 3px; }
-    .key { padding: 14px 4px; min-width: 25px; font-size: 0.85rem; border-radius: 4px; }
-    .key.large { min-width: 40px; font-size: 0.7rem; padding: 14px 2px; }
-    
+    .key { padding: 14px 4px; min-width: 24px; font-size: 0.85rem; border-radius: 4px; }
+    .key.large { min-width: 38px; font-size: 0.7rem; padding: 14px 2px; }
+
+    /* ФИКС: Модальные окна (Как играть, Статистика) */
+    .modal-content {
+        width: 95%;
+        padding: 25px 15px 15px 15px; /* Больше отступ сверху для крестика */
+        max-height: 85vh; /* Ограничиваем высоту, чтобы не резалось краями экрана */
+        overflow-y: auto; /* Добавляем скролл внутри окна, если текста много */
+        margin-top: 5vh;
+    }
+    .close-modal {
+        top: 8px;
+        right: 15px;
+        font-size: 1.8rem;
+    }
+
     #hint-display { font-size: 0.9rem; padding: 10px; }
     
     .stats-grid { gap: 6px; }
     .stat-box { padding: 10px 2px; }
     .stat-value { font-size: 1.3rem; }
     #stat-time { font-size: 1rem; }
-    #stats-title { font-size: 1.8rem; }
-    .highlight-phrase { font-size: 1.1rem; }
-    
+    #stats-title { font-size: 1.5rem; }
+    .highlight-phrase { font-size: 1rem; }
+
+    /* Таблицы и профиль */
     .auth-container, .profile-container, .leaderboard-container { 
         padding: 20px 10px; 
         width: 96%; 
@@ -44,15 +57,10 @@
 }
 
 @media screen and (max-width: 380px) {
-    /* Для совсем узких экранов (iPhone SE и старые Android) */
-    header { padding: 8px 5px; }
-    h1 { font-size: 0.9rem; }
-    .icon-btn { padding: 5px 6px; font-size: 0.75rem; }
-    #hint-count { padding: 1px 4px; }
-    .tile { width: 28px; height: 28px; font-size: 1rem; }
-    .key { padding: 12px 3px; min-width: 22px; font-size: 0.75rem; }
-    .key.large { min-width: 36px; }
-    
-    .stat-value { font-size: 1.1rem; }
-    #stat-time { font-size: 0.9rem; }
+    /* Для самых маленьких экранов вроде iPhone SE */
+    h1 { font-size: 0.85rem; }
+    .icon-btn { padding: 5px; font-size: 0.8rem; }
+    .tile { width: 26px; height: 26px; font-size: 1rem; }
+    .key { padding: 12px 2px; min-width: 20px; font-size: 0.75rem; }
+    .key.large { min-width: 34px; }
 }
