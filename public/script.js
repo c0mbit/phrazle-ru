@@ -262,17 +262,52 @@ async function validatePhrase(guess) {
         if (guess[i] !== targetWords[i]) toCheck.push(guess[i].toLowerCase());
     }
     if (toCheck.length === 0) return { isValid: true };
+
     try {
-        // ТЕПЕРЬ СТУЧИМСЯ НА НАШ СОБСТВЕННЫЙ СЕРВЕР
+        // ШАГ 1: Быстрая проверка на откровенный бред (чтобы даже не тратить время на API)
+        for (const word of toCheck) {
+            const vowelsCount = (word.match(/[аеёиоуыэюя]/g) || []).length;
+            // Если в слове длиннее 2 букв вообще нет гласных — это точно набор букв
+            if (word.length > 2 && vowelsCount === 0) {
+                return { isValid: false, badWords: [word.toUpperCase()] };
+            }
+        }
+
+        // ШАГ 2: Строгий словарь (API Викисловаря). Ищет точное совпадение в базе.
+        const titles = toCheck.map(encodeURIComponent).join('|');
+        const wikiUrl = `https://ru.wiktionary.org/w/api.php?action=query&titles=${titles}&format=json&origin=*`;
+        
+        const wikiRes = await fetch(wikiUrl);
+        if (wikiRes.ok) {
+            const wikiData = await wikiRes.json();
+            const pages = wikiData.query.pages;
+            const badWords = [];
+            
+            for (const key in pages) {
+                // Если Викисловарь возвращает 'missing', значит такого слова в природе нет
+                if (pages[key].hasOwnProperty('missing')) {
+                    badWords.push(pages[key].title.toUpperCase());
+                }
+            }
+            
+            if (badWords.length > 0) {
+                return { isValid: false, badWords: badWords };
+            }
+            return { isValid: true }; // Все слова существуют!
+        }
+    } catch (e) {
+        console.warn('Словарь недоступен, используем резервную проверку');
+    }
+
+    // ШАГ 3: Запасной вариант (Яндекс.Спеллер через наш сервер)
+    try {
         const res = await fetch(`/api/spellcheck?text=${encodeURIComponent(toCheck.join(' '))}`);
         if (!res.ok) throw new Error();
         const data = await res.json();
+        
         if (data.length === 0) return { isValid: true };
         
-        const badWords = data
-            .filter(item => item.code === 1)
-            .map(item => item.word.toUpperCase());
-        
+        const badWords = data.map(item => item.word.toUpperCase());
         if (badWords.length === 0) return { isValid: true };
         
         return { isValid: false, badWords: [...new Set(badWords)] };
