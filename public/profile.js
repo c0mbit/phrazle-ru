@@ -92,7 +92,7 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
 
 document.getElementById('btn-logout').addEventListener('click', () => {
     localStorage.removeItem('token');
-    window.location.href = 'index.html';
+    window.location.href = '/';
 });
 
 loadProfile();

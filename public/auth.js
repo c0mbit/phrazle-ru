@@ -51,7 +51,7 @@ form.addEventListener('submit', async (e) => {
         if (res.ok) {
             if (isLogin) {
                 localStorage.setItem('token', data.token);
-                window.location.href = 'index.html';
+                window.location.href = '/';
             } else {
                 showMessage('Успешно! Теперь войдите.');
                 toggleBtn.click();

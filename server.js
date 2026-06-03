@@ -22,8 +22,19 @@ app.use(helmet({
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res, next) => {
+    if (req.path === '/index.html') {
+        return res.redirect(301, '/');
+    }
+    if (req.path.endsWith('.html')) {
+        return res.redirect(301, req.path.slice(0, -5));
+    }
+    next();
+});
 
+app.use(express.static(path.join(__dirname, 'public'), {
+    extensions: ['html']
+}));
 // ЗАЩИТА 3: Лимит запросов от перебора паролей (Brute-force)
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 минут
