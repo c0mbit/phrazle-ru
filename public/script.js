@@ -490,51 +490,26 @@ document.getElementById('btn-info').addEventListener('click', function() {
     document.getElementById('modal-info').style.display = 'flex';
 });
 
-document.getElementById('close-info').addEventListener('click', () => {
-    document.getElementById('modal-info').style.display = 'none';
+const closeStatsBtn = document.getElementById('close-stats');
+if (closeStatsBtn) {
+    closeStatsBtn.addEventListener('click', () => {
+        document.getElementById('modal-stats').style.display = 'none';
+    });
+}
+
+document.getElementById('btn-restart').addEventListener('click', () => {
+    if (currentMode === 'daily') {
+        document.getElementById('modal-stats').style.display = 'none';
+    } else {
+        initGame();
+    }
 });
 
 window.addEventListener('click', (e) => {
     const modalInfo = document.getElementById('modal-info');
+    const modalStats = document.getElementById('modal-stats');
     if (e.target === modalInfo) modalInfo.style.display = 'none';
-});
-
-btnHint.addEventListener('click', function(e) {
-    this.blur();
-    if (isGameOver) return;
-    if (hintsUsed < 3) {
-        startTimerIfNeeded();
-        hintsUsed++;
-        document.getElementById('hint-count').textContent = 3 - hintsUsed > 0 ? 3 - hintsUsed : '👁️';
-        sendGAEvent('hint_used', { mode: currentMode, hint_number: hintsUsed });
-        let hintContent = hintDisplay.innerHTML;
-        if (hintsUsed === 1) {
-            hintContent = `<strong>Смысл:</strong> ${selectedPhraseObj.meaning}`;
-        } else if (hintsUsed === 2) {
-            hintContent += `<br><br><strong>Первые буквы:</strong> ${targetWords.map(w => w[0]).join('...')}...`;
-        } else if (hintsUsed === 3) {
-            let hiddenChars = selectedPhraseObj.text.replace(/ /g, '').split('').filter(c => !revealedLetters.includes(c));
-            if (hiddenChars.length > 0) {
-                const randomChar = hiddenChars[Math.floor(Math.random() * hiddenChars.length)];
-                revealedLetters.push(randomChar);
-                hintContent += `<br><br><strong>Случайная буква:</strong> В фразе есть <strong>«${randomChar}»</strong>`;
-            }
-        }
-        hintDisplay.innerHTML = hintContent;
-        hintDisplay.classList.remove('hidden');
-        const mainArea = document.querySelector('main');
-        if (mainArea) setTimeout(() => mainArea.scrollTo({ top: mainArea.scrollHeight, behavior: 'smooth' }), 50);
-    } else {
-        hintDisplay.classList.toggle('hidden');
-    }
-});
-
-document.getElementById('btn-restart').addEventListener('click', () => {
-    if (currentMode === 'daily') {
-        showMessage('Доступно раз в сутки!');
-    } else {
-        initGame();
-    }
+    if (e.target === modalStats) modalStats.style.display = 'none';
 });
 
 if ('serviceWorker' in navigator) {
