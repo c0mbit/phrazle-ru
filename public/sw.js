@@ -1,10 +1,9 @@
-const CACHE_NAME = 'phrazle-cache-v1';
+const CACHE_NAME = 'phrazle-cache-v2'; // <-- Изменили v1 на v2
 const urlsToCache = [
     '/',
-    '/index.html',
-    '/auth.html',
-    '/leaderboard.html',
-    '/profile.html',
+    '/auth',          // <-- Убрали .html
+    '/leaderboard',   // <-- Убрали .html
+    '/profile',       // <-- Убрали .html
     '/style.css',
     '/responsive.css',
     '/script.js',
@@ -14,6 +13,7 @@ const urlsToCache = [
     '/dictionary.json',
     '/F.png'
 ];
+
 
 // Установка Service Worker и кэширование файлов
 self.addEventListener('install', event => {
