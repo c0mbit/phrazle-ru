@@ -186,18 +186,51 @@ app.post('/api/score', authenticateToken, async (req, res) => {
 });
 
 // ПРОКСИ ДЛЯ ПРОВЕРКИ СЛОВ (ОБХОД ADBLOCK)
+// ПРОКСИ ДЛЯ ПРОВЕРКИ СЛОВ (СТРОГИЙ БЭКЕНД-СЛОВАРЬ)
 app.get('/api/spellcheck', async (req, res) => {
     try {
         const text = req.query.text;
         if (!text) return res.json([]);
         
-        // Сервер сам делает запрос в Яндекс (AdBlock здесь бессилен)
-        const response = await fetch(`https://speller.yandex.net/services/spellservice.json/checkText?text=${encodeURIComponent(text)}`);
-        const data = await response.json();
+        const words = text.split(' ').filter(w => w.trim().length > 0);
         
+        // ШАГ 1: Проверка через Викисловарь (самая строгая база)
+        if (words.length > 0) {
+            const titles = words.map(encodeURIComponent).join('|');
+            const wikiUrl = `https://ru.wiktionary.org/w/api.php?action=query&titles=${titles}&format=json`;
+            
+            const wikiRes = await fetch(wikiUrl);
+            if (wikiRes.ok) {
+                const wikiData = await wikiRes.json();
+                const pages = wikiData.query.pages;
+                const errors = [];
+                
+                // Ищем слова, которых нет в базе Викисловаря
+                for (const key in pages) {
+                    if (pages[key].hasOwnProperty('missing')) {
+                        errors.push({ word: pages[key].title });
+                    }
+                }
+                
+                // Если нашли несуществующие слова - сразу возвращаем их как ошибку
+                if (errors.length > 0) {
+                    return res.json(errors);
+                }
+                
+                // Если все слова существуют - даем зеленый свет!
+                return res.json([]);
+            }
+        }
+    } catch (err) {
+        console.error('Ошибка Викисловаря:', err);
+    }
+    
+    // ШАГ 2: Если Викисловарь временно упал, используем Яндекс как резерв
+    try {
+        const response = await fetch(`https://speller.yandex.net/services/spellservice.json/checkText?text=${encodeURIComponent(req.query.text)}`);
+        const data = await response.json();
         res.json(data);
     } catch (err) {
-        console.error('Ошибка проверки слов:', err);
         res.status(500).json({ error: 'Ошибка сервера' });
     }
 });
