@@ -60,33 +60,74 @@ async function loadProfile() {
 
 document.getElementById('profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const avatar_url = document.getElementById('new-avatar').value;
+    const fileInput = document.getElementById('new-avatar-file');
     const password = document.getElementById('new-password').value;
+    const file = fileInput.files[0];
     const body = {};
     
-    if (avatar_url) body.avatar_url = avatar_url;
     if (password) body.password = password;
 
-    if (Object.keys(body).length === 0) return;
-
-    try {
-        const res = await fetch('/api/profile', {
-            method: 'PUT',
-            headers: { 
-                'Content-Type': 'application/json', 
-                'Authorization': `Bearer ${token}` 
-            },
-            body: JSON.stringify(body)
-        });
-        if (res.ok) {
-            showMessage('Профиль обновлен!');
-            loadProfile();
-            document.getElementById('new-password').value = '';
-        } else {
-            showMessage('Ошибка при обновлении');
+    // Функция отправки данных на сервер
+    const sendUpdate = async (updateBody) => {
+        try {
+            const res = await fetch('/api/profile', {
+                method: 'PUT',
+                headers: { 
+                    'Content-Type': 'application/json', 
+                    'Authorization': `Bearer ${token}` 
+                },
+                body: JSON.stringify(updateBody)
+            });
+            if (res.ok) {
+                showMessage('Профиль обновлен!');
+                loadProfile();
+                document.getElementById('new-password').value = '';
+                fileInput.value = '';
+            } else {
+                showMessage('Ошибка при обновлении');
+            }
+        } catch (e) { 
+            showMessage('Ошибка сети'); 
         }
-    } catch (e) { 
-        showMessage('Ошибка сети'); 
+    };
+
+    // Если пользователь выбрал файл
+    if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+            return showMessage('Файл слишком большой (макс 5MB)');
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                // Создаем холст для сжатия картинки
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                
+                // Делаем аватарку ровно 200x200 пикселей
+                const size = 200;
+                canvas.width = size;
+                canvas.height = size;
+                
+                // Обрезаем по центру (Cover)
+                const scale = Math.max(size / img.width, size / img.height);
+                const x = (size / scale - img.width) / 2;
+                const y = (size / scale - img.height) / 2;
+                
+                ctx.drawImage(img, x, y, img.width, img.height, 0, 0, size, size);
+                
+                // Превращаем картинку в код (качество 80%)
+                body.avatar_url = canvas.toDataURL('image/jpeg', 0.8);
+                sendUpdate(body);
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    } 
+    // Если меняет только пароль
+    else if (Object.keys(body).length > 0) {
+        sendUpdate(body);
     }
 });
 
