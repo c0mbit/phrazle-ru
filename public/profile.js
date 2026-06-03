@@ -28,9 +28,9 @@ async function loadProfile() {
         document.getElementById('prof-streak').textContent = data.current_streak || 0;
         document.getElementById('prof-max-streak').textContent = data.max_streak || 0;
         
-        if (data.avatar_url && data.avatar_url !== 'default_avatar.png') {
+        // ФИКС: Убрали обращение к удаленному полю ввода
+        if (data.avatar_url && data.avatar_url !== 'F.png' && data.avatar_url !== 'default_avatar.png') {
             document.getElementById('prof-avatar').src = data.avatar_url;
-            document.getElementById('new-avatar').value = data.avatar_url;
         }
 
         const achContainer = document.getElementById('prof-achievements');
@@ -54,7 +54,7 @@ async function loadProfile() {
             });
         }
     } catch (e) { 
-        showMessage('Ошибка сети'); 
+        showMessage('Ошибка загрузки профиля'); 
     }
 }
 
@@ -67,7 +67,6 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
     
     if (password) body.password = password;
 
-    // Функция отправки данных на сервер
     const sendUpdate = async (updateBody) => {
         try {
             const res = await fetch('/api/profile', {
@@ -87,11 +86,10 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
                 showMessage('Ошибка при обновлении');
             }
         } catch (e) { 
-            showMessage('Ошибка сети'); 
+            showMessage('Ошибка сети при отправке'); 
         }
     };
 
-    // Если пользователь выбрал файл
     if (file) {
         if (file.size > 50 * 1024 * 1024) {
             return showMessage('Файл слишком большой (макс 50MB)');
@@ -101,31 +99,36 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
         reader.onload = function(event) {
             const img = new Image();
             img.onload = function() {
-                // Создаем холст для сжатия картинки
                 const canvas = document.createElement('canvas');
                 const ctx = canvas.getContext('2d');
                 
-                // Делаем аватарку ровно 200x200 пикселей
                 const size = 200;
                 canvas.width = size;
                 canvas.height = size;
                 
-                // Обрезаем по центру (Cover)
+                // ФИКС КРОПА 1: Заливаем фон под цвет карточки профиля (для PNG с прозрачным фоном)
+                ctx.fillStyle = '#1e293b'; 
+                ctx.fillRect(0, 0, size, size);
+                
+                // ФИКС КРОПА 2: Правильная математика масштабирования (сохраняем пропорции)
                 const scale = Math.max(size / img.width, size / img.height);
-                const x = (size / scale - img.width) / 2;
-                const y = (size / scale - img.height) / 2;
+                const newWidth = img.width * scale;
+                const newHeight = img.height * scale;
                 
-                ctx.drawImage(img, x, y, img.width, img.height, 0, 0, size, size);
+                // Вычисляем координаты, чтобы обрезать ровно по центру
+                const dx = (size - newWidth) / 2;
+                const dy = (size - newHeight) / 2;
                 
-                // Превращаем картинку в код (качество 80%)
-                body.avatar_url = canvas.toDataURL('image/jpeg', 0.8);
+                // Рисуем отцентрованную картинку
+                ctx.drawImage(img, dx, dy, newWidth, newHeight);
+                
+                body.avatar_url = canvas.toDataURL('image/jpeg', 0.85);
                 sendUpdate(body);
             };
             img.src = event.target.result;
         };
         reader.readAsDataURL(file);
     } 
-    // Если меняет только пароль
     else if (Object.keys(body).length > 0) {
         sendUpdate(body);
     }
