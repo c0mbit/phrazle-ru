@@ -1,26 +1,56 @@
 @media screen and (max-width: 768px) {
-    header { padding: 10px 15px; }
-    h1 { font-size: 1.2rem; letter-spacing: 1px; }
-    .icon-btn { font-size: 1rem; padding: 6px 10px; }
+    /* Идеальная шапка */
+    header { padding: 10px 8px; }
+    h1 { font-size: 1.05rem; letter-spacing: 0; }
+    .icon-btn { font-size: 0.9rem; padding: 6px 8px; gap: 4px; }
+    #nav-profile { font-size: 0.85rem; }
     
-    .mode-tabs { margin: 10px auto 0 auto; padding: 4px; max-width: 320px; }
-    .mode-btn { padding: 8px 10px; font-size: 0.85rem; }
+    .mode-tabs { margin: 10px auto 0 auto; padding: 4px; width: 95%; max-width: 350px; }
+    .mode-btn { padding: 8px 5px; font-size: 0.85rem; }
 
+    /* Адаптив игрового поля */
     .tile { width: 32px; height: 32px; font-size: 1.1rem; border-width: 1px; border-radius: 5px; }
     .word-group { gap: 3px; }
-    .attempt-row { gap: 10px; }
+    .attempt-row { gap: 8px; }
     
-    #keyboard { padding: 10px 5px 15px 5px; gap: 6px; }
-    .keyboard-row { gap: 4px; }
-    .key { padding: 14px 6px; min-width: 26px; font-size: 0.9rem; border-radius: 4px; }
-    .key.large { min-width: 42px; font-size: 0.75rem; padding: 14px 2px; }
+    #keyboard { padding: 10px 3px 15px 3px; gap: 6px; }
+    .keyboard-row { gap: 3px; }
+    .key { padding: 14px 4px; min-width: 25px; font-size: 0.85rem; border-radius: 4px; }
+    .key.large { min-width: 40px; font-size: 0.7rem; padding: 14px 2px; }
     
-    #hint-display { font-size: 0.9rem; padding: 10px 15px; }
-    .auth-container, .profile-container, .leaderboard-container { padding: 20px 15px; }
+    #hint-display { font-size: 0.9rem; padding: 10px; }
+    
+    /* Спасаем окно победы от вылезающего текста */
+    .stats-grid { gap: 6px; }
+    .stat-box { padding: 10px 2px; }
+    .stat-value { font-size: 1.3rem; }
+    #stat-time { font-size: 1rem; }
+    #stats-title { font-size: 1.8rem; }
+    .highlight-phrase { font-size: 1.1rem; }
+    
+    /* Спасаем таблицу рекордов и профиль от сжатия */
+    .auth-container, .profile-container, .leaderboard-container { 
+        padding: 20px 10px; 
+        width: 96%; 
+        overflow-x: auto; /* Горизонтальный скролл при нехватке места */
+    }
+    .leaderboard-table th, .leaderboard-table td { 
+        padding: 8px 5px; 
+        font-size: 0.85rem; 
+        white-space: nowrap; /* Запрещаем перенос строк в таблице */
+    }
 }
 
 @media screen and (max-width: 380px) {
+    /* Для совсем узких экранов (iPhone SE и старые Android) */
+    header { padding: 8px 5px; }
+    h1 { font-size: 0.9rem; }
+    .icon-btn { padding: 5px 6px; font-size: 0.75rem; }
+    #hint-count { padding: 1px 4px; }
     .tile { width: 28px; height: 28px; font-size: 1rem; }
-    .key { padding: 12px 4px; min-width: 22px; font-size: 0.8rem; }
-    .key.large { min-width: 38px; }
+    .key { padding: 12px 3px; min-width: 22px; font-size: 0.75rem; }
+    .key.large { min-width: 36px; }
+    
+    .stat-value { font-size: 1.1rem; }
+    #stat-time { font-size: 0.9rem; }
 }

@@ -425,6 +425,14 @@ function showEndScreen(time_ms, attemptsCount, hintsCount, emojiGrid) {
         document.getElementById('stat-attempts').textContent = attemptsCount;
         document.getElementById('stat-hints').textContent = hintsCount;
         document.getElementById('stat-time').textContent = `${m}:${s}.${ms}`;
+        
+        // НОВАЯ ЛОГИКА: Меняем текст кнопки в зависимости от режима
+        if (currentMode === 'daily') {
+            document.getElementById('btn-restart').textContent = 'ЗАКРЫТЬ';
+        } else {
+            document.getElementById('btn-restart').textContent = 'ИГРАТЬ СНОВА';
+        }
+        
         document.getElementById('modal-stats').style.display = 'flex';
     }, 500);
 }
