@@ -251,6 +251,21 @@ app.get('/api/leaderboard', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+
+// --- ЗАЩИТА ОТ ЗАСЫПАНИЯ НА RENDER ---
+const https = require('https');
+// Пингуем сами себя каждые 14 минут (840000 миллисекунд)
+setInterval(() => {
+    https.get('https://phrazle-ru.onrender.com', (resp) => {
+        if (resp.statusCode === 200) {
+            console.log('✅ Сервер успешно разбужен');
+        }
+    }).on("error", (err) => {
+        console.log("❌ Ошибка пинга: " + err.message);
+    });
+}, 14 * 60 * 1000); 
+// -------------------------------------
+
 app.listen(PORT, () => {
     console.log(`\n🚀 Сервер успешно запущен на порту ${PORT}`);
     if (!process.env.DATABASE_URL) {
