@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phrazle-cache-v16';
+const CACHE_NAME = 'phrazle-cache-v17';
 const urlsToCache = [
     '/',
     '/auth',          // <-- Убрали .html

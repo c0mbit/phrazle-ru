@@ -9,10 +9,10 @@
     .mode-tabs { margin: 10px auto 0 auto; padding: 4px; width: 95%; max-width: 350px; }
     .mode-btn { padding: 8px 5px; font-size: 0.85rem; }
 
-    /* Игровое поле */
+/* Игровое поле */
     .tile { width: 30px; height: 30px; font-size: 1.1rem; border-width: 1px; border-radius: 5px; }
     .word-group { gap: 3px; }
-    .attempt-row { gap: 6px; }
+    .attempt-row { gap: 16px; } /* Увеличили разрыв между словами до 16px */
 
     /* Клавиатура */
     #keyboard { padding: 10px 3px 15px 3px; gap: 5px; }
@@ -61,6 +61,7 @@
     h1 { font-size: 0.85rem; }
     .icon-btn { padding: 5px; font-size: 0.8rem; }
     .tile { width: 26px; height: 26px; font-size: 1rem; }
+    .attempt-row { gap: 12px; } /* Добавили явный отступ для мини-экранов */
     .key { padding: 12px 2px; min-width: 20px; font-size: 0.75rem; }
     .key.large { min-width: 34px; }
 }
